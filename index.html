@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A.T.L.A.S — Agentes de IA & Tecnologia</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- CANVAS BACKGROUND -->
+  <canvas id="matrix-canvas"></canvas>
+  <div id="particles-container"></div>
+
+  <!-- CURSOR PERSONALIZADO -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursor-trail"></div>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-content">
+      <div class="loader-logo">A.T.L.A.S</div>
+      <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+      <div class="loader-text" id="loader-text">Inicializando sistema...</div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <div class="logo-hex">
+          <span>A</span>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">A.T.L.A.S</span>
+          <span class="logo-sub">Artificial Intelligence</span>
+        </div>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#servicos" class="nav-link"><span class="nav-num">01.</span>Serviços</a></li>
+        <li><a href="#segmentos" class="nav-link"><span class="nav-num">02.</span>Segmentos</a></li>
+        <li><a href="#diferenciais" class="nav-link"><span class="nav-num">03.</span>Diferenciais</a></li>
+        <li><a href="#processo" class="nav-link"><span class="nav-num">04.</span>Processo</a></li>
+        <li><a href="#contato" class="btn-nav">
+          <span class="btn-nav-text">Iniciar Projeto</span>
+          <i class="fas fa-arrow-right"></i>
+        </a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-left">
+      <div class="hero-tag">
+        <span class="tag-dot"></span>
+        <span>Sistema Online</span>
+        <span class="tag-status">● ATIVO</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="title-line">Automatize</span>
+        <span class="title-line accent" id="typing-text"></span>
+        <span class="title-line">com <span class="glitch" data-text="A.T.L.A.S">A.T.L.A.S</span></span>
+      </h1>
+
+      <p class="hero-desc">
+        <span class="highlight">A</span>utomação · <span class="highlight">T</span>ecnologia · <span class="highlight">L</span>ogística · <span class="highlight">A</span>nálise · <span class="highlight">S</span>oluções
+      </p>
+      <p class="hero-sub">Agentes de Inteligência Artificial para restaurantes, farmácias, clínicas, agropecuárias e muito mais. Páginas web profissionais que convertem.</p>
+
+      <div class="hero-cta">
+        <a href="#contato" class="btn-primary">
+          <span class="btn-bg"></span>
+          <i class="fas fa-rocket"></i>
+          <span>Ativar meu Agente</span>
+        </a>
+        <a href="#servicos" class="btn-outline">
+          <i class="fas fa-play"></i>
+          <span>Ver Serviços</span>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span class="stat-n" data-target="12">0</span><span class="stat-sym">+</span>
+          <span class="stat-l">Segmentos</span>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-box">
+          <span class="stat-n">24</span><span class="stat-sym">/7</span>
+          <span class="stat-l">Disponível</span>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-box">
+          <span class="stat-n" data-target="100">0</span><span class="stat-sym">%</span>
+          <span class="stat-l">Personalizado</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="orb-container">
+        <div class="orb orb-outer"></div>
+        <div class="orb orb-mid"></div>
+        <div class="orb orb-inner"></div>
+        <div class="orb-core">
+          <i class="fas fa-brain"></i>
+        </div>
+        <div class="orbit orbit-1">
+          <div class="orbit-dot"></div>
+        </div>
+        <div class="orbit orbit-2">
+          <div class="orbit-dot"></div>
+        </div>
+        <div class="orbit orbit-3">
+          <div class="orbit-dot"></div>
+        </div>
+      </div>
+
+      <div class="hud-card hud-top">
+        <div class="hud-header"><span class="hud-dot"></span>ATLAS.core v2.0</div>
+        <div class="hud-line"><span class="hud-key">STATUS</span><span class="hud-val green">ONLINE</span></div>
+        <div class="hud-line"><span class="hud-key">TASKS</span><span class="hud-val">1.243 concluídas</span></div>
+        <div class="hud-line"><span class="hud-key">UPTIME</span><span class="hud-val">99.9%</span></div>
+      </div>
+
+      <div class="hud-card hud-bottom">
+        <div class="hud-header"><span class="hud-dot cyan"></span>Atendimento ativo</div>
+        <div class="hud-typing">
+          <span class="msg-bubble">Olá! Como posso ajudar? 🤖</span>
+        </div>
+        <div class="hud-bar-row">
+          <span>Eficiência</span>
+          <div class="hud-bar"><div class="hud-fill" style="width:94%"></div></div>
+          <span>94%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE / ACRÔNIMO -->
+  <section class="acronimo">
+    <div class="container">
+      <div class="acro-grid">
+        <div class="acro-item" data-delay="0">
+          <span class="acro-letter">A</span>
+          <div class="acro-info">
+            <strong>Automação</strong>
+            <p>Processos 100% automatizados para o seu negócio</p>
+          </div>
+        </div>
+        <div class="acro-item" data-delay="100">
+          <span class="acro-letter">T</span>
+          <div class="acro-info">
+            <strong>Tecnologia</strong>
+            <p>IA de última geração aplicada ao mundo real</p>
+          </div>
+        </div>
+        <div class="acro-item" data-delay="200">
+          <span class="acro-letter">L</span>
+          <div class="acro-info">
+            <strong>Lógica</strong>
+            <p>Decisões inteligentes e contextuais em tempo real</p>
+          </div>
+        </div>
+        <div class="acro-item" data-delay="300">
+          <span class="acro-letter">A</span>
+          <div class="acro-info">
+            <strong>Análise</strong>
+            <p>Dados e insights para escalar o seu negócio</p>
+          </div>
+        </div>
+        <div class="acro-item" data-delay="400">
+          <span class="acro-letter">S</span>
+          <div class="acro-info">
+            <strong>Soluções</strong>
+            <p>Resultados reais e mensuráveis para cada cliente</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="servicos" id="servicos">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><span class="tag-line"></span>O QUE FAZEMOS<span class="tag-line"></span></div>
+        <h2>Serviços <span class="accent-text">A.T.L.A.S</span></h2>
+        <p>Soluções em IA e tecnologia para transformar qualquer negócio</p>
+      </div>
+
+      <div class="servicos-grid">
+        <div class="servico-card card-featured">
+          <div class="card-glow"></div>
+          <div class="card-corner top-left"></div>
+          <div class="card-corner top-right"></div>
+          <div class="card-corner bot-left"></div>
+          <div class="card-corner bot-right"></div>
+          <div class="servico-icon-wrap">
+            <div class="servico-icon"><i class="fas fa-robot"></i></div>
+            <div class="icon-ring"></div>
+          </div>
+          <div class="card-badge">PRINCIPAL</div>
+          <h3>Agentes de Inteligência Artificial</h3>
+          <p>Agentes de IA personalizados que atendem clientes, fazem agendamentos, enviam orçamentos e muito mais — no WhatsApp, site ou app — 24 horas por dia.</p>
+          <ul class="servico-features">
+            <li><i class="fas fa-check-circle"></i>Atendimento automático 24/7</li>
+            <li><i class="fas fa-check-circle"></i>Integração com WhatsApp e Instagram</li>
+            <li><i class="fas fa-check-circle"></i>Respostas inteligentes e contextuais</li>
+            <li><i class="fas fa-check-circle"></i>Treinado com os dados do seu negócio</li>
+            <li><i class="fas fa-check-circle"></i>Relatórios e análises de atendimento</li>
+          </ul>
+          <a href="#contato" class="btn-card-featured">
+            <span>Quero meu Agente</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="servico-card">
+          <div class="card-corner top-left"></div>
+          <div class="card-corner top-right"></div>
+          <div class="card-corner bot-left"></div>
+          <div class="card-corner bot-right"></div>
+          <div class="servico-icon-wrap">
+            <div class="servico-icon alt"><i class="fas fa-globe"></i></div>
+            <div class="icon-ring alt"></div>
+          </div>
+          <h3>Páginas Web Profissionais</h3>
+          <p>Sites modernos, rápidos e otimizados para converter visitantes em clientes. Do design ao deploy, com suporte incluso.</p>
+          <ul class="servico-features">
+            <li><i class="fas fa-check-circle"></i>Design responsivo e moderno</li>
+            <li><i class="fas fa-check-circle"></i>Otimizado para Google (SEO)</li>
+            <li><i class="fas fa-check-circle"></i>Alta performance e velocidade</li>
+            <li><i class="fas fa-check-circle"></i>Formulários e integrações</li>
+          </ul>
+          <a href="#contato" class="btn-card">
+            <span>Solicitar Site</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEGMENTOS -->
+  <section class="segmentos" id="segmentos">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><span class="tag-line"></span>PARA QUEM É<span class="tag-line"></span></div>
+        <h2>Segmentos <span class="accent-text">Atendidos</span></h2>
+        <p>A.T.L.A.S opera em qualquer setor de negócio</p>
+      </div>
+      <div class="segmentos-grid">
+        <div class="seg-card"><div class="seg-glow"></div><div class="seg-icon">🍽️</div><h4>Restaurantes</h4><p>Cardápio digital, reservas e pedidos automáticos.</p></div>
+        <div class="seg-card"><div class="seg-glow"></div><div class="seg-icon">💊</div><h4>Farmácias</h4><p>Estoque, promoções e orientações automáticas.</p></div>
+        <div class="seg-card"><div class="seg-glow"></div><div class="seg-icon">🏥</div><h4>Clínicas</h4><p>Agendamento, lembretes e triagem de pacientes.</p></div>
+        <div class="seg-card"><div class="seg-glow"></div><div class="seg-icon">🌾</div><h4>Agropecuária</h4><p>Cotações, produtos e pedidos automatizados.</p></div>
+        <div class="seg-card"><div class="seg-glow"></div><div class="seg-icon">🛒</div><h4>Varejo</h4><p>Atendimento, pedidos e recomendações.</p></div>
+        <div class="seg-card"><div class="seg-glow"></div><div class="seg-icon">🏨</div><h4>Hotéis</h4><p>Reservas, check-in e suporte ao hóspede.</p></div>
+        <div class="seg-card"><div class="seg-glow"></div><div class="seg-icon">🚗</div><h4>Oficinas</h4><p>Orçamentos, agendamentos e status de reparo.</p></div>
+        <div class="seg-card"><div class="seg-glow"></div><div class="seg-icon">📚</div><h4>Educação</h4><p>Matrículas, cursos e suporte a alunos.</p></div>
+        <div class="seg-card"><div class="seg-glow"></div><div class="seg-icon">⚖️</div><h4>Advocacia</h4><p>Triagem de casos e agendamento de consultorias.</p></div>
+        <div class="seg-card"><div class="seg-glow"></div><div class="seg-icon">🏗️</div><h4>Construção</h4><p>Orçamentos e acompanhamento de obras.</p></div>
+        <div class="seg-card"><div class="seg-glow"></div><div class="seg-icon">💇</div><h4>Salões</h4><p>Horários, promoções e fidelização automática.</p></div>
+        <div class="seg-card seg-card-plus"><div class="seg-glow"></div><div class="seg-icon">⚡</div><h4>Seu Negócio</h4><p>Qualquer segmento pode ter um agente A.T.L.A.S.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="diferenciais" id="diferenciais">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><span class="tag-line"></span>POR QUE ATLAS<span class="tag-line"></span></div>
+        <h2>Nossos <span class="accent-text">Diferenciais</span></h2>
+        <p>O que torna o A.T.L.A.S único no mercado</p>
+      </div>
+      <div class="dif-grid">
+        <div class="dif-card">
+          <div class="dif-num">01</div>
+          <div class="dif-icon"><i class="fas fa-fingerprint"></i></div>
+          <h4>100% Personalizado</h4>
+          <p>Cada agente é criado sob medida com a linguagem e identidade da sua marca.</p>
+        </div>
+        <div class="dif-card">
+          <div class="dif-num">02</div>
+          <div class="dif-icon"><i class="fas fa-bolt"></i></div>
+          <h4>Entrega Rápida</h4>
+          <p>Do briefing ao ar em tempo recorde, sem perda de qualidade.</p>
+        </div>
+        <div class="dif-card">
+          <div class="dif-num">03</div>
+          <div class="dif-icon"><i class="fas fa-headset"></i></div>
+          <h4>Suporte Contínuo</h4>
+          <p>Disponível para ajustes, melhorias e suporte após a entrega.</p>
+        </div>
+        <div class="dif-card">
+          <div class="dif-num">04</div>
+          <div class="dif-icon"><i class="fas fa-shield-alt"></i></div>
+          <h4>Segurança Total</h4>
+          <p>Dados tratados com máxima segurança e confidencialidade.</p>
+        </div>
+        <div class="dif-card">
+          <div class="dif-num">05</div>
+          <div class="dif-icon"><i class="fas fa-network-wired"></i></div>
+          <h4>Integrações Avançadas</h4>
+          <p>WhatsApp, Instagram, Google, ERPs e muito mais.</p>
+        </div>
+        <div class="dif-card">
+          <div class="dif-num">06</div>
+          <div class="dif-icon"><i class="fas fa-chart-line"></i></div>
+          <h4>Resultados Reais</h4>
+          <p>Soluções focadas em aumentar vendas e reduzir custos operacionais.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section class="processo" id="processo">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><span class="tag-line"></span>COMO FUNCIONA<span class="tag-line"></span></div>
+        <h2>Protocolo <span class="accent-text">A.T.L.A.S</span></h2>
+        <p>Do primeiro contato ao sistema em produção</p>
+      </div>
+      <div class="processo-timeline">
+        <div class="timeline-line"></div>
+        <div class="proc-step">
+          <div class="proc-num"><span>01</span></div>
+          <div class="proc-card">
+            <div class="proc-icon"><i class="fas fa-search"></i></div>
+            <h4>Diagnóstico</h4>
+            <p>Analisamos seu negócio, desafios e objetivos de automação.</p>
+          </div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num"><span>02</span></div>
+          <div class="proc-card">
+            <div class="proc-icon"><i class="fas fa-file-alt"></i></div>
+            <h4>Proposta</h4>
+            <p>Apresentamos solução personalizada com prazo e investimento claros.</p>
+          </div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num"><span>03</span></div>
+          <div class="proc-card">
+            <div class="proc-icon"><i class="fas fa-code"></i></div>
+            <h4>Desenvolvimento</h4>
+            <p>Construímos o agente com acompanhamento em tempo real.</p>
+          </div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num"><span>04</span></div>
+          <div class="proc-card">
+            <div class="proc-icon"><i class="fas fa-rocket"></i></div>
+            <h4>Deploy & Suporte</h4>
+            <p>Sistema no ar com monitoramento e suporte contínuo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contato" id="contato">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><span class="tag-line"></span>INICIAR CONEXÃO<span class="tag-line"></span></div>
+        <h2>Fale com o <span class="accent-text">A.T.L.A.S</span></h2>
+        <p>Inicie seu projeto agora — diagnóstico gratuito e sem compromisso</p>
+      </div>
+      <div class="contato-grid">
+        <div class="contato-info">
+          <div class="terminal">
+            <div class="terminal-header">
+              <span class="t-dot red"></span>
+              <span class="t-dot yellow"></span>
+              <span class="t-dot green"></span>
+              <span class="t-title">atlas.connect</span>
+            </div>
+            <div class="terminal-body">
+              <p class="t-line"><span class="t-cmd">$</span> atlas.status</p>
+              <p class="t-out green">✓ Sistema online e pronto</p>
+              <p class="t-line"><span class="t-cmd">$</span> atlas.contact --list</p>
+              <p class="t-out">→ email: bicomuller450@gmail.com</p>
+              <p class="t-out">→ whatsapp: +55 (47) 92002-8720</p>
+              <p class="t-line"><span class="t-cmd">$</span> atlas.offer</p>
+              <p class="t-out cyan">→ Diagnóstico GRATUITO disponível</p>
+              <p class="t-line blink-cursor"><span class="t-cmd">$</span> <span class="cursor-blink">_</span></p>
+            </div>
+          </div>
+
+          <div class="contact-channels">
+            <a href="mailto:bicomuller450@gmail.com" class="channel-card">
+              <div class="channel-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <span class="channel-label">E-mail</span>
+                <span class="channel-val">bicomuller450@gmail.com</span>
+              </div>
+              <i class="fas fa-external-link-alt channel-arrow"></i>
+            </a>
+            <a href="https://wa.me/5547920028720" target="_blank" class="channel-card whatsapp">
+              <div class="channel-icon wa"><i class="fab fa-whatsapp"></i></div>
+              <div>
+                <span class="channel-label">WhatsApp</span>
+                <span class="channel-val">(47) 92002-8720</span>
+              </div>
+              <i class="fas fa-external-link-alt channel-arrow"></i>
+            </a>
+          </div>
+        </div>
+
+        <form class="contato-form" id="contato-form" onsubmit="enviarFormulario(event)">
+          <div class="form-scan-line"></div>
+          <div class="form-title">
+            <i class="fas fa-satellite-dish"></i>
+            Transmitir Mensagem
+          </div>
+          <div class="form-group">
+            <label><span class="label-tag">[01]</span> Identificação</label>
+            <input type="text" placeholder="Seu nome" required />
+          </div>
+          <div class="form-group">
+            <label><span class="label-tag">[02]</span> Canal de retorno</label>
+            <input type="text" placeholder="E-mail ou WhatsApp" required />
+          </div>
+          <div class="form-group">
+            <label><span class="label-tag">[03]</span> Setor de operação</label>
+            <select required>
+              <option value="">Selecione o segmento</option>
+              <option>Restaurante / Lanchonete</option>
+              <option>Farmácia</option>
+              <option>Clínica / Consultório</option>
+              <option>Agropecuária</option>
+              <option>Varejo / Loja</option>
+              <option>Hotel / Pousada</option>
+              <option>Oficina / Mecânica</option>
+              <option>Educação</option>
+              <option>Salão / Barbearia</option>
+              <option>Advocacia</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><span class="label-tag">[04]</span> Missão</label>
+            <textarea placeholder="Descreva o que precisa automatizar ou construir..." rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">
+            <span class="btn-bg-anim"></span>
+            <i class="fas fa-paper-plane"></i>
+            <span>Enviar Transmissão</span>
+          </button>
+          <div class="form-success" id="form-success">
+            <i class="fas fa-check-circle"></i>
+            Transmissão recebida! Retorno em breve.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid-lines"></div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="logo-hex sm"><span>A</span></div>
+            <div>
+              <span class="footer-name">A.T.L.A.S</span>
+              <span class="footer-tagline">Artificial Intelligence Systems</span>
+            </div>
+          </div>
+          <p>Conectando negócios ao futuro através da inteligência artificial e tecnologia de ponta.</p>
+        </div>
+        <div class="footer-links">
+          <h5><span class="tag-line-sm"></span>Serviços</h5>
+          <a href="#servicos">Agentes de IA</a>
+          <a href="#servicos">Páginas Web</a>
+          <a href="#segmentos">Segmentos</a>
+        </div>
+        <div class="footer-links">
+          <h5><span class="tag-line-sm"></span>Contato</h5>
+          <a href="mailto:bicomuller450@gmail.com">bicomuller450@gmail.com</a>
+          <a href="https://wa.me/5547920028720">(47) 92002-8720</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 A.T.L.A.S — Todos os direitos reservados.</p>
+        <div class="footer-status">
+          <span class="status-dot"></span>
+          <span>Sistemas operacionais</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
